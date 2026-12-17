@@ -8,6 +8,12 @@ BarWidget {
   id: root
   moduleName: "io.github.titanicruby.snake"
 
+  // Fixed-size glyph: it never grows, so it stays centered on both
+  // horizontal and vertical (left/right) bars. `vertical` and `barSize`
+  // come from the BarWidget base; the button sizes the cross-axis to
+  // barSize when vertical, and the glyph is centered inside it.
+  fixedEdge: "center"
+
   // ---- Panel forwarding. Shape contract for shell.summon/hide/toggle
   //      routing: Bar.findPanelWidget requires open/close/opened on the
   //      bar-widget root.
@@ -40,8 +46,8 @@ BarWidget {
     if ("hostWidget" in target) target.hostWidget = root
   }
 
-  implicitWidth: button.implicitWidth
-  implicitHeight: button.implicitHeight
+  implicitWidth: root.vertical ? root.barSize : button.implicitWidth
+  implicitHeight: root.vertical ? button.implicitHeight : root.barSize
 
   onBarChanged: injectPanel()
   onSettingsChanged: injectPanel()
@@ -64,7 +70,7 @@ BarWidget {
     labelVisible: false
     hasVisualContent: true
     horizontalMargin: Math.ceil(icon.extent / 2) + 1
-    verticalPadding: 4
+    verticalPadding: root.vertical ? Math.ceil(icon.extent / 2) + 1 : 4
 
     onPressed: function(b) {
       root.togglePanel()

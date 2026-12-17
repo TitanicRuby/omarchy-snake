@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "GameLogic.js" as GameLogic
 
@@ -48,7 +49,7 @@ Panel {
 
   // Matches weather/clock's own guarded fallback for content rendered
   // before the bar has injected `bar` on first load.
-  readonly property color chromeForeground: root.bar ? root.bar.foreground : Color.foreground
+  readonly property color chromeForeground: root.bar ? root.bar.foreground : Commons.Color.foreground
   readonly property string chromeFontFamily: root.bar ? root.bar.fontFamily : Style.font.family
 
   // ---- Persistence. Same mechanism the built-in clock plugin uses for
@@ -189,9 +190,9 @@ Panel {
   readonly property int gridRows: 14
   readonly property int cellSize: Style.space(9)
   readonly property int cellGap: Style.space(2)
-  readonly property color lcdBackground: Color.background
-  readonly property color lcdForeground: Color.foreground
-  readonly property color lcdGhost: Util.alpha(Color.foreground, 0.18)
+  readonly property color lcdBackground: Commons.Color.background
+  readonly property color lcdForeground: Commons.Color.foreground
+  readonly property color lcdGhost: Util.alpha(Commons.Color.foreground, 0.18)
   readonly property int gridPixelWidth: gridCols * cellSize + (gridCols - 1) * cellGap
   readonly property int gridPixelHeight: gridRows * cellSize + (gridRows - 1) * cellGap
 
